@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biswajit Rabha | Core Hub v5</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        /* 20 MATRIX THEMES */
+        :root {
+            --primary-glow: #8b5cf6; 
+            --accent-cyan: #06b6d4;   
+            --text-main: #ffffff;
+            --bg-overlay: rgba(5, 5, 12, 0.7);
+        }
+        .theme-dragon-red { --primary-glow: #ef4444; --accent-cyan: #b91c1c; }
+        .theme-dragon-gold { --primary-glow: #eab308; --accent-cyan: #ca8a04; }
+        .theme-tiger-orange { --primary-glow: #f97316; --accent-cyan: #ea580c; }
+        .theme-tiger-white { --primary-glow: #e2e8f0; --accent-cyan: #94a3b8; }
+        .theme-hacker-green { --primary-glow: #00ff00; --accent-cyan: #00aa00; }
+        .theme-hacker-matrix { --primary-glow: #00ff66; --accent-cyan: #16a34a; }
+        .theme-hacker-cyber { --primary-glow: #ff00ff; --accent-cyan: #3b82f6; }
+        .theme-hacker-terminal { --primary-glow: #38bdf8; --accent-cyan: #0369a1; }
+        .theme-hacker-ghost { --primary-glow: #58a6ff; --accent-cyan: #8b949e; }
+        .theme-lion-royal { --primary-glow: #a855f7; --accent-cyan: #6366f1; }
+        .theme-lion-savanna { --primary-glow: #ca8a04; --accent-cyan: #78350f; }
+        .theme-lion-shadow { --primary-glow: #4b5563; --accent-cyan: #1f2937; }
+        .theme-lion-pride { --primary-glow: #4f46e5; --accent-cyan: #06b6d4; }
+        .theme-lion-emperor { --primary-glow: #f59e0b; --accent-cyan: #b45309; }
+        .theme-blood-crimson { --primary-glow: #dc2626; --accent-cyan: #7f1d1d; }
+        .theme-blood-vamp { --primary-glow: #991b1b; --accent-cyan: #000000; }
+        .theme-water-ocean { --primary-glow: #0284c7; --accent-cyan: #0369a1; }
+        .theme-water-glacier { --primary-glow: #06b6d4; --accent-cyan: #e2e8f0; }
+        .theme-dino-jurassic { --primary-glow: #22c55e; --accent-cyan: #15803d; }
+        .theme-dino-fossil { --primary-glow: #78716c; --accent-cyan: #44403c; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; transition: all 0.25s ease; }
+        body, html { width: 100%; height: 100%; background: #000; color: var(--text-main); overflow: hidden; }
+
+        /* BACKDROP ASSETS */
+        .video-background { position: fixed; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+        .video-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-overlay); z-index: -1; }
+
+        header { position: absolute; top: 0; left: 0; width: 100%; padding: 20px; display: flex; justify-content: space-between; align-items: center; z-index: 10; }
+        .logo-section { font-weight: 800; font-size: 18px; letter-spacing: 1px; }
+        .logo-section span { color: var(--primary-glow); }
+        .header-right { display: flex; align-items: center; gap: 15px; }
+        .visitor-counter { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); padding: 5px 12px; border-radius: 15px; font-size: 11px; font-weight: bold; display: flex; align-items: center; gap: 6px; }
+        .visitor-counter i { color: var(--primary-glow); }
+        .theme-selector-dropdown { background: rgba(0, 0, 0, 0.7); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 6px 12px; border-radius: 20px; font-size: 12px; cursor: pointer; outline: none; }
+
+        /* MAIN HOME SCREEN */
+        .main-container { height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; position: relative; z-index: 2; }
+        .main-container.hide { display: none !important; }
+        .sub-tagline { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; opacity: 0.8; margin-bottom: 10px; }
+        .main-title-first { font-size: 64px; font-weight: 900; letter-spacing: 4px; text-transform: uppercase; line-height: 1; background: linear-gradient(180deg, #ffffff 40%, #a1a1aa 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .main-title-second { font-size: 84px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; line-height: 0.9; color: var(--primary-glow); text-shadow: 0 0 30px var(--primary-glow); margin-bottom: 15px; }
+        .features-badges { display: flex; gap: 15px; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 25px; }
+        .features-badges span::before { content: '✦ '; color: var(--primary-glow); }
+        .short-description { max-width: 450px; font-size: 13px; color: #cbd5e1; line-height: 1.6; margin-bottom: 30px; }
+        .action-button { background: var(--primary-glow); color: #fff; border: none; padding: 14px 35px; border-radius: 30px; font-weight: 700; font-size: 14px; text-transform: uppercase; display: flex; align-items: center; gap: 10px; box-shadow: 0 0 20px var(--primary-glow); cursor: pointer; }
+        .action-button:hover { transform: scale(1.05); }
+        .social-row { display: flex; gap: 20px; margin-top: 30px; font-size: 18px; }
+        .social-row a { color: #fff; opacity: 0.6; text-decoration: none; }
+        .social-row a:hover { opacity: 1; color: var(--primary-glow); }
+
+        /* THE ADVANCED DASHBOARD SYSTEM */
+        .dashboard-panel { display: none; position: fixed; top: 12%; left: 50%; transform: translateX(-50%); width: 92%; max-width: 500px; height: 78%; background: rgba(10, 10, 18, 0.85); border: 1px solid rgba(255,255,255,0.15); border-radius: 24px; z-index: 20; backdrop-filter: blur(20px); flex-direction: column; overflow: hidden; box-shadow: 0 0 40px rgba(0,0,0,0.8); }
+        .dashboard-panel.show { display: flex !important; animation: fadeIn 0.4s ease forwards; }
+        .dash-header { padding: 15px 20px; background: rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; }
+        .dash-header h2 { font-size: 16px; text-transform: uppercase; color: var(--primary-glow); letter-spacing: 1px; }
+        .close-dash-btn { background: none; border: none; color: #ff4444; font-size: 18px; cursor: pointer; }
+
+        /* TAB NAVIGATION SYSTEM */
+        .tab-bar { display: flex; background: rgba(0,0,0,0.4); padding: 5px; gap: 5px; }
+        .tab-btn { flex: 1; background: none; border: none; color: #94a3b8; padding: 10px; font-size: 12px; font-weight: bold; cursor: pointer; border-radius: 8px; text-transform: uppercase; }
+        .tab-btn.active { background: var(--primary-glow); color: #fff; box-shadow: 0 0 10px var(--primary-glow); }
+        .tab-content-container { flex: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 15px; }
+        .tab-pane { display: none; height: 100%; }
+        .tab-pane.active { display: block; animation: tabFade 0.3s ease; }
+
+        /* ROUTINE TAB STYLING */
+        .routine-embed-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 15px; border-radius: 12px; text-align: center; }
+        .routine-embed-card p { font-size: 13px; color: #cbd5e1; margin-bottom: 12px; }
+        .embed-btn { background: rgba(255,255,255,0.1); color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 6px; font-size: 12px; font-weight: bold; display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,0.15); }
+        .embed-btn:hover { background: var(--primary-glow); }
+
+        /* ID CARD STRUCTURE */
+        .id-card-wrapper { background: rgba(0,0,0,0.4); border: 2px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 15px; margin-bottom: 15px; }
+        .id-card-header { border-bottom: 1px dashed rgba(255,255,255,0.2); padding-bottom: 8px; margin-bottom: 12px; text-align: center; }
+        .id-card-header h3 { font-size: 13px; color: var(--primary-glow); text-transform: uppercase; }
+        .id-card-body { display: flex; gap: 12px; align-items: center; }
+        .id-photo { width: 80px; height: 100px; border-radius: 8px; border: 2px solid var(--primary-glow); object-fit: cover; }
+        .id-details { display: flex; flex-direction: column; gap: 6px; flex: 1; font-size: 12px; }
+        .id-label { font-size: 8px; color: #94a3b8; text-transform: uppercase; }
+        .id-val { font-weight: bold; }
+        .dl-id-btn { width: 100%; background: #fff; color: #000; font-weight: bold; border: none; padding: 10px; border-radius: 8px; cursor: pointer; font-size: 12px; }
+
+        /* EXTRA LINKS & CHAT */
+        .tool-link { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 12px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; color: #fff; text-decoration: none; font-size: 13px; font-weight: bold; margin-bottom: 8px; }
+        .tool-link:hover { border-color: var(--primary-glow); background: rgba(255,255,255,0.08); }
+        .chat-box-container { background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 10px; min-height: 250px; margin-top: 10px; }
+
+        /* BOTTOM CONTROLS WITH GLOWING EFFECT */
+        .music-player-widget { position: absolute; bottom: 25px; left: 25px; background: rgba(0, 0, 0, 0.8); border: 1px solid rgba(255,255,255,0.2); padding: 10px 18px; border-radius: 30px; display: flex; align-items: center; gap: 12px; z-index: 10; box-shadow: 0 0 15px rgba(255,255,255,0.05); }
+        .music-player-widget button { background: none; border: none; color: #fff; cursor: pointer; font-size: 16px; animation: buttonPulse 2s infinite; }
+        .music-player-widget button.playing { color: var(--primary-glow); text-shadow: 0 0 10px var(--primary-glow); animation: none; }
+        .volume-slider { width: 60px; accent-color: var(--primary-glow); cursor: pointer; }
+        .footer-branding { position: absolute; bottom: 25px; right: 25px; font-size: 11px; color: #64748b; z-index: 10; }
+
+        @keyframes buttonPulse { 0% { opacity: 0.6; } 50% { opacity: 1; color: var(--primary-glow); } 100% { opacity: 0.6; } }
+        @keyframes fadeIn { from { opacity: 0; transform: translate(-50%, -8%); } to { opacity: 1; transform: translate(-50%, -10%); } }
+        @keyframes tabFade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 600px) { .main-title-first { font-size: 42px; } .main-title-second { font-size: 58px; } .footer-branding { display: none; } }
+    </style>
+</head>
+<body>
+
+    <video class="video-background" autoplay loop muted playsinline id="bgVideo">
+        <source src="video.mp4" type="video/mp4">
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-laser-lights-background-32150-large.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+
+    <audio id="bgMusic" loop src="music.mp3"></audio>
+
+    <header>
+        <div class="logo-section"><i class="fa-solid fa-shield-halved"></i> BISWAJIT<span>999</span></div>
+        <div class="header-right">
+            <div class="visitor-counter">
+                <i class="fa-solid fa-eye"></i> SYSTEM NODES: 
+                <img src="https://counter.brg.mn/count/tag.svg?id=biswajit999-hub" alt="counter" style="height: 14px; filter: invert(1);">
+            </div>
+            <select class="theme-selector-dropdown" onchange="setTheme(this.value)">
+                <option value="">🔮 Default Neon</option>
+                <option value="theme-dragon-red">🔴 Dragon Crimson</option>
+                <option value="theme-dragon-gold">🟡 Dragon Emperor</option>
+                <option value="theme-tiger-orange">🟠 Bengal Tiger</option>
+                <option value="theme-tiger-white">⚪ White Siberian</option>
+                <option value="theme-hacker-green">🟢 Binary Terminate</option>
+                <option value="theme-hacker-matrix">🔋 Mainframe Grid</option>
+                <option value="theme-hacker-cyber">🔮 Cyber Neon Vibe</option>
+                <option value="theme-hacker-terminal">🖥️ System Root Bash</option>
+                <option value="theme-hacker-ghost">💀 Ghost Protocol</option>
+                <option value="theme-lion-royal">🟣 Royal Pride</option>
+                <option value="theme-lion-savanna">🟤 Savanna King</option>
+                <option value="theme-lion-shadow">⚫ Shadow Mane</option>
+                <option value="theme-lion-pride">🔵 Apex Predator</option>
+                <option value="theme-lion-emperor">🟡 Golden Crown</option>
+                <option value="theme-blood-crimson">🩸 Plasma Blood</option>
+                <option value="theme-blood-vamp">🧛 Vampire Noir</option>
+                <option value="theme-water-ocean">🔵 Abyssal Trench</option>
+                <option value="theme-water-glacier">❄️ Polar Subzero</option>
+                <option value="theme-dino-jurassic">Rex Jungle Wild</option>
+                <option value="theme-dino-fossil">🪨 Prehistoric</option>
+            </select>
+        </div>
+    </header>
+
+    <div class="main-container" id="homeScreen">
+        <div class="sub-tagline">Fast Delivery • Trusted Service • Premium Quality</div>
+        <h1 class="main-title-first">Biswajit</h1>
+        <h1 class="main-title-second">Rabha</h1>
+        <div class="features-badges"><span>Exclusive</span><span>Undetected</span><span>Elite Support</span></div>
+        <p class="short-description">The premier destination for high-end digital advancements, institutional scheduling, and core developer connectivity grids.</p>
+        <button class="action-button" onclick="openDashboard()"><i class="fa-solid fa-terminal"></i> Enter System Core</button>
+        <div class="social-row">
+            <a href="https://instagram.com/rabha_bisswajit" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://instagram.com/biswajit_jur" target="_blank"><i class="fa-brands fa-square-instagram"></i></a>
+        </div>
+    </div>
+
+    <div class="dashboard-panel" id="dashboardPanel">
+        <div class="dash-header">
+            <h2><i class="fa-solid fa-folder-closed"></i> System Dashboard Core</h2>
+            <button class="close-dash-btn" onclick="closeDashboard()"><i class="fa-solid fa-circle-xmark"></i></button>
+        </div>
+        <div class="tab-bar">
+            <button class="tab-btn active" onclick="switchTab(event, 'routineTab')">📋 Routine</button>
+            <button class="tab-btn" onclick="switchTab(event, 'idTab')">🪪 Identity</button>
+            <button class="tab-btn" onclick="switchTab(event, 'toolsTab')">💬 Live Chat Box</button>
+        </div>
+        <div class="tab-content-container">
+            <div id="routineTab" class="tab-pane active">
+                <div class="routine-embed-card">
+                    <p><strong>J.N Memorial College Routine</strong><br>Aapka daily schedule database active hai.</p>
+                    <a href="https://hackerbhai7099517202-del.github.io/college-routine-j.n-memorial-Higher-Secondary/" target="_blank" class="embed-btn">
+                        <i class="fa-solid fa-up-right-from-square"></i> Open Full Routine Node
+                    </a>
+                </div>
+            </div>
+            <div id="idTab" class="tab-pane">
+                <div id="id-card-capture" class="id-card-wrapper">
+                    <div class="id-card-header"><h3>Developer Identity Card</h3></div>
+                    <div class="id-card-body">
+                        <img src="899859.jpg" alt="Biswajit" class="id-photo" onerror="this.src='https://ui-avatars.com/api/?name=Biswajit+Rabha&background=8b5cf6&color=fff'">
+                        <div class="id-details">
+                            <div><span class="id-label">Name</span><div class="id-val">Biswajit Rabha</div></div>
+                            <div><span class="id-label">Node Status</span><div class="id-val">Class II (2nd Year)</div></div>
+                            <div><span class="id-label">Access Level</span><div class="id-val" style="color: var(--primary-glow);">Level-4 Admin</div></div>
+                        </div>
+                    </div>
+                </div>
+                <button class="dl-id-btn" onclick="downloadIDCard()"><i class="fa-solid fa-download"></i> Save ID Card to Phone</button>
+            </div>
+            <div id="toolsTab" class="tab-pane">
+                <a href="https://instagram.com/rabha_bisswajit" target="_blank" class="tool-link">
+                    <span>📸 Personal Instagram Node</span> <i class="fa-solid fa-chevron-right"></i>
+                </a>
+                <div class="chat-box-container"><div id="disqus_thread"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="music-player-widget">
+        <button id="playBtn" onclick="toggleMusic()"><i class="fa-solid fa-play"></i></button>
+        <input type="range" class="volume-slider" min="0" max="1" step="0.1" value="0.5" oninput="setVolume(this.value)">
+    </div>
+
+    <div class="footer-branding">&copy; 2026 Biswajit Rabha. Core Complete.</div>
+
+<script>
+    const audio = document.getElementById('bgMusic');
+    const video = document.getElementById('bgVideo');
+    const playBtn = document.getElementById('playBtn');
+
+    // Page load hote hi video forced muted layout par chalegi bina gaane ke sound ke
+    window.addEventListener('DOMContentLoaded', () => {
+        video.muted = true;
+        video.play().catch(e => console.log("Video background track online."));
+    });
+
+    function toggleMusic() {
+        if (audio.paused) { 
+            audio.play().then(() => {
+                playBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+                playBtn.classList.add('playing');
+            }).catch(e => console.log("Audio block bypass error."));
+        } else { 
+            audio.pause(); 
+            playBtn.innerHTML = '<i class="fa-solid fa-play"></i>'; 
+            playBtn.classList.remove('playing');
+        }
+    }
+    
+    function setVolume(val) { audio.volume = val; }
+    function setTheme(themeName) { document.body.className = ''; if (themeName) document.body.classList.add(themeName); }
+
+    function openDashboard() {
+        document.getElementById('homeScreen').classList.add('hide');
+        document.getElementById('dashboardPanel').classList.add('show');
+    }
+    function closeDashboard() {
+        document.getElementById('dashboardPanel').classList.remove('show');
+        document.getElementById('homeScreen').classList.remove('hide');
+    }
+    function switchTab(evt, tabId) {
+        const tabPanes = document.getElementsByClassName('tab-pane');
+        for (let i = 0; i < tabPanes.length; i++) { tabPanes[i].classList.remove('active'); }
+        const tabBtns = document.getElementsByClassName('tab-btn');
+        for (let i = 0; i < tabBtns.length; i++) { tabBtns[i].classList.remove('active'); }
+        document.getElementById(tabId).classList.add('active');
+        evt.currentTarget.classList.add('active');
+    }
+    function downloadIDCard() {
+        const target = document.getElementById("id-card-capture");
+        html2canvas(target, { useCORS: true, scale: 3 }).then(canvas => {
+            const link = document.createElement("a");
+            link.download = "Biswajit_Rabha_ID.png";
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+        });
+    }
+
+    var disqus_config = function () {
+        this.page.url = window.location.href;  
+        this.page.identifier = 'biswajit999_core_hub'; 
+    };
+    (function() { 
+        var d = document, s = d.createElement('script');
+        s.src = 'https://biswajit999-hub.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+</body>
+</html>
